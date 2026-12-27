@@ -82,18 +82,90 @@ body{
   overflow-x:hidden;
 }
 
-.section-content{
+.section-content,
+.hero-content,
+.contact-content{
   width:100%;
   max-width:var(--maxwidth);
   text-align:center;
   opacity:0;
-  transform:translateY(100px);
-  transition:opacity 0.7s ease-out, transform 0.7s ease-out;
+  transform:translateY(72px) scale(0.97);
+  filter:blur(6px);
+  transition:opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+             transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+             filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change:opacity, transform, filter;
 }
 
-.section-content.in-view{
+/* Scrolling back up: enter from above instead */
+.section-content.from-above,
+.hero-content.from-above,
+.contact-content.from-above{
+  transform:translateY(-72px) scale(0.97);
+}
+
+.section-content.in-view,
+.hero-content.in-view,
+.contact-content.in-view{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  filter:blur(0);
+}
+
+/* Stagger the direct children each time a section enters */
+.section-content > *,
+.hero-content > *,
+.contact-content > *{
+  opacity:0;
+  transform:translateY(36px);
+  transition:opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+             transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-content.from-above > *,
+.hero-content.from-above > *,
+.contact-content.from-above > *{
+  transform:translateY(-36px);
+}
+
+.section-content.in-view > *,
+.hero-content.in-view > *,
+.contact-content.in-view > *{
   opacity:1;
   transform:translateY(0);
+}
+
+.section-content.in-view > *:nth-child(2),
+.hero-content.in-view > *:nth-child(2),
+.contact-content.in-view > *:nth-child(2){transition-delay:0.12s}
+.section-content.in-view > *:nth-child(3),
+.hero-content.in-view > *:nth-child(3),
+.contact-content.in-view > *:nth-child(3){transition-delay:0.24s}
+.section-content.in-view > *:nth-child(4),
+.hero-content.in-view > *:nth-child(4),
+.contact-content.in-view > *:nth-child(4){transition-delay:0.36s}
+
+/* Cards cascade in on every entry (animation restarts when .in-view returns) */
+.section-content.in-view .app-item,
+.section-content.in-view .internship-item,
+.section-content.in-view .project-card{
+  animation:fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.section-content.in-view .app-item:nth-child(2),
+.section-content.in-view .internship-item:nth-child(2),
+.section-content.in-view .project-card:nth-child(2){animation-delay:0.15s}
+.section-content.in-view .internship-item:nth-child(3),
+.section-content.in-view .project-card:nth-child(3){animation-delay:0.3s}
+
+@media (prefers-reduced-motion: reduce){
+  .section-content, .hero-content, .contact-content,
+  .section-content > *, .hero-content > *, .contact-content > *{
+    opacity:1;
+    transform:none;
+    filter:none;
+    transition:none;
+    animation:none;
+  }
 }
 
 @keyframes fadeInUp{
@@ -179,45 +251,6 @@ body{
 	text-align:left;
 	padding:12px;
 	border-left: 3px solid var(--accent);
-}
-
-/* Skill Section */
-.skill-section{
-  background:linear-gradient(180deg, #f0f9f7, #ffffff);
-}
-
-.skill-section h1{
-  font-size:2.5rem;
-  margin-bottom:40px;
-  color:var(--accent);
-}
-
-.skills-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:40px;
-  max-width:900px;
-  margin:0 auto;
-}
-
-.skill-category h2{
-  font-size:1.5rem;
-  margin-bottom:16px;
-  color:var(--accent);
-}
-
-.skill-item{
-  font-size:1.1rem;
-  line-height:1.8;
-  color:#555;
-  text-align:left;
-  padding:12px;
-  border-left:3px solid var(--accent);
-  padding-left:20px;
-}
-
-@media (max-width:768px){
-  .skills-grid{grid-template-columns:1fr;gap:24px}
 }
 
 /* Apps Section */
@@ -528,7 +561,6 @@ a:focus{
   }
 
   .about-section h1,
-  .skill-section h1,
   .apps-section h1,
   .internship-section h1,
   .work-section h1{

@@ -38,28 +38,42 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }
 
-  // Animate elements on scroll using Intersection Observer
+  // Animate elements on scroll using Intersection Observer.
+  // The animation replays every time a section scrolls into view,
+  // in whichever direction the user is scrolling.
   const animateOnScroll = () => {
-    if(!('IntersectionObserver' in window)) return;
+    const targets = document.querySelectorAll(
+      '.section-content, .hero-content, .contact-content'
+    );
 
-    const targets = document.querySelectorAll('.section-content');
-    const observerOptions = {
-      threshold: 0.2,
-      rootMargin: '0px 0px -120px 0px'
-    };
+    if(!('IntersectionObserver' in window)) {
+      targets.forEach(target => target.classList.add('in-view'));
+      return;
+    }
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if(entry.isIntersecting) {
+        if(entry.intersectionRatio >= 0.2) {
+          entry.target.classList.remove('from-above');
           entry.target.classList.add('in-view');
-          observer.unobserve(entry.target);
+        } else if(!entry.isIntersecting) {
+          // Fully out of view: reset so the animation runs again on
+          // the next entry. Sections above the viewport (the user
+          // scrolled down past them) re-enter from above when the
+          // user scrolls back up.
+          entry.target.classList.remove('in-view');
+          entry.target.classList.toggle(
+            'from-above',
+            entry.boundingClientRect.top < 0
+          );
         }
       });
-    }, observerOptions);
-
-    targets.forEach(target => {
-      observer.observe(target);
+    }, {
+      threshold: [0, 0.2],
+      rootMargin: '-8% 0px -8% 0px'
     });
+
+    targets.forEach(target => observer.observe(target));
   };
 
   animateOnScroll();
@@ -74,12 +88,6 @@ document.addEventListener('DOMContentLoaded', function(){
       }
     });
   }
-
-  // Project cards stagger animation
-  const projectCards = document.querySelectorAll('.project-card');
-  projectCards.forEach((card, idx) => {
-    card.style.animation = `fadeInUp 0.6s ease-out ${idx * 0.1}s both`;
-  });
 
   // Tab tracking for accessibility
   document.addEventListener('keydown', function(e){
