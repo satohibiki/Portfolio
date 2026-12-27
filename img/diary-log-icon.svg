@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="diary-log icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e7a57"/>
+      <stop offset="1" stop-color="#084c38"/>
+    </linearGradient>
+    <clipPath id="page">
+      <rect x="118" y="96" width="292" height="320" rx="26"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- back page -->
+  <rect x="132" y="108" width="292" height="320" rx="26" fill="#f3e5c3" stroke="#063f2e" stroke-width="10"/>
+  <!-- front page -->
+  <rect x="118" y="96" width="292" height="320" rx="26" fill="#fff7e0" stroke="#063f2e" stroke-width="10"/>
+
+  <g clip-path="url(#page)">
+    <!-- hills -->
+    <path d="M118 356 Q196 292 272 344 T410 330 V416 H118 Z" fill="#bfe3cf"/>
+    <path d="M118 356 Q196 292 272 344 T410 330" fill="none" stroke="#0b6e4f" stroke-width="9" stroke-linecap="round"/>
+    <path d="M118 392 Q250 338 410 382 V416 H118 Z" fill="#8fd0ae" opacity="0.65"/>
+
+    <!-- sun -->
+    <g stroke="#f2b63c" stroke-width="10" stroke-linecap="round">
+      <path d="M338 118v-18M374 132l13-13M388 168h18M374 204l13 13M338 218v18M302 204l-13 13M288 168h-18M302 132l-13-13"/>
+    </g>
+    <circle cx="338" cy="168" r="40" fill="#ffe9a8" stroke="#f2b63c" stroke-width="9"/>
+    <circle cx="324" cy="162" r="4.5" fill="#8a5a12"/>
+    <circle cx="352" cy="162" r="4.5" fill="#8a5a12"/>
+    <path d="M322 178 Q338 194 354 178" fill="none" stroke="#8a5a12" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- house -->
+    <path d="M232 252 q-14-16 2-24 q14-7 8-20" fill="none" stroke="#0b6e4f" stroke-width="7" stroke-linecap="round"/>
+    <rect x="252" y="238" width="20" height="34" fill="#fff7e0" stroke="#063f2e" stroke-width="8"/>
+    <path d="M196 304 L264 246 L332 304 Z" fill="#ffd166" stroke="#063f2e" stroke-width="9" stroke-linejoin="round"/>
+    <rect x="214" y="300" width="100" height="72" fill="#fffdf4" stroke="#063f2e" stroke-width="9"/>
+    <rect x="248" y="328" width="30" height="44" rx="4" fill="#f2b63c" stroke="#063f2e" stroke-width="7"/>
+    <rect x="222" y="316" width="24" height="24" rx="4" fill="#bfe3cf" stroke="#063f2e" stroke-width="7"/>
+    <rect x="286" y="316" width="24" height="24" rx="4" fill="#bfe3cf" stroke="#063f2e" stroke-width="7"/>
+
+    <!-- grass -->
+    <path d="M160 386 q4-18 12-24 M172 388 q10-14 20-16 M352 392 q4-18 12-24 M364 394 q10-14 20-16" fill="none" stroke="#0b6e4f" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- spiral binding -->
+  <g fill="none" stroke="#ffd166" stroke-width="13" stroke-linecap="round">
+    <path d="M84 140 q34-20 52 4"/>
+    <path d="M84 196 q34-20 52 4"/>
+    <path d="M84 252 q34-20 52 4"/>
+    <path d="M84 308 q34-20 52 4"/>
+    <path d="M84 364 q34-20 52 4"/>
+  </g>
+  <g fill="#063f2e">
+    <circle cx="140" cy="146" r="9"/>
+    <circle cx="140" cy="202" r="9"/>
+    <circle cx="140" cy="258" r="9"/>
+    <circle cx="140" cy="314" r="9"/>
+    <circle cx="140" cy="370" r="9"/>
+  </g>
+
+  <!-- pencil -->
+  <g transform="rotate(18 428 360)">
+    <path d="M408 238 L428 196 L448 238 Z" fill="#fff7e0" stroke="#063f2e" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M421 212 L428 196 L435 212 Z" fill="#063f2e"/>
+    <rect x="408" y="238" width="40" height="176" fill="#ffd166" stroke="#063f2e" stroke-width="8"/>
+    <rect x="408" y="238" width="13" height="176" fill="#fff7e0"/>
+    <rect x="408" y="392" width="40" height="22" fill="#0b6e4f" stroke="#063f2e" stroke-width="8"/>
+  </g>
+</svg>
