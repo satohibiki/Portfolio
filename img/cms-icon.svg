@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Global CMS icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e7a57"/>
+      <stop offset="1" stop-color="#084c38"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- CMS window -->
+  <rect x="72" y="88" width="330" height="300" rx="24" fill="#fff7e0" stroke="#063f2e" stroke-width="10"/>
+  <path d="M72 112 a24 24 0 0 1 24-24 h282 a24 24 0 0 1 24 24 v34 H72 Z" fill="#0b6e4f"/>
+  <circle cx="106" cy="117" r="9" fill="#ffd166"/>
+  <circle cx="138" cy="117" r="9" fill="#fff7e0"/>
+  <circle cx="170" cy="117" r="9" fill="#8fd0ae"/>
+
+  <!-- content blocks -->
+  <rect x="100" y="176" width="128" height="84" rx="12" fill="#ffd166" stroke="#063f2e" stroke-width="8"/>
+  <path d="M116 238 l34-36 26 24 20-18 16 30 Z" fill="#0b6e4f"/>
+  <circle cx="204" cy="198" r="10" fill="#fff7e0"/>
+  <rect x="248" y="176" width="126" height="24" rx="12" fill="#0b6e4f"/>
+  <rect x="248" y="216" width="96" height="18" rx="9" fill="#bfe3cf"/>
+  <rect x="248" y="244" width="110" height="18" rx="9" fill="#bfe3cf"/>
+  <rect x="100" y="284" width="82" height="68" rx="12" fill="#bfe3cf" stroke="#063f2e" stroke-width="8"/>
+  <rect x="198" y="284" width="82" height="68" rx="12" fill="#fffdf4" stroke="#063f2e" stroke-width="8"/>
+  <rect x="296" y="284" width="78" height="68" rx="12" fill="#ffe9a8" stroke="#063f2e" stroke-width="8"/>
+  <path d="M118 330 h46 M216 330 h46 M314 330 h42" stroke="#0b6e4f" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- globe -->
+  <circle cx="392" cy="392" r="72" fill="#8fd0ae" stroke="#063f2e" stroke-width="10"/>
+  <path d="M320 392 h144 M392 320 c34 40 34 104 0 144 M392 320 c-34 40-34 104 0 144 M336 348 h112 M336 436 h112" fill="none" stroke="#063f2e" stroke-width="7"/>
+</svg>

@@ -156,6 +156,8 @@ body{
 .section-content.in-view .project-card:nth-child(2){animation-delay:0.15s}
 .section-content.in-view .internship-item:nth-child(3),
 .section-content.in-view .project-card:nth-child(3){animation-delay:0.3s}
+.section-content.in-view .project-card:nth-child(4){animation-delay:0.45s}
+.section-content.in-view .project-card:nth-child(5){animation-delay:0.6s}
 
 @media (prefers-reduced-motion: reduce){
   .section-content, .hero-content, .contact-content,
@@ -379,6 +381,9 @@ body{
 /* Work Experience Section */
 .work-section{
   background:linear-gradient(180deg, #ffffff, #f0f9f7);
+  height:auto;
+  min-height:100vh;
+  padding:72px 24px;
 }
 
 .work-section h1{
@@ -418,9 +423,9 @@ body{
 /* Projects Grid */
 .projects-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
   gap:20px;
-  max-width:1000px;
+  max-width:1100px;
   margin:0 auto;
 }
 
@@ -440,7 +445,7 @@ body{
 
 .project-image{
   width:100%;
-  height:200px;
+  height:170px;
   overflow:hidden;
   background:linear-gradient(135deg, rgba(11,110,79,0.05), rgba(255,212,102,0.05));
   display:flex;
