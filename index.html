@@ -11,14 +11,21 @@
   </head>
   <body>
     <div class="spotlight" aria-hidden="true"></div>
+    <div class="lang-toggle">
+      <label class="lang-label" for="lang-select">🌐</label>
+      <select id="lang-select" aria-label="Language / 言語">
+        <option value="ja" selected>日本語</option>
+        <option value="en">English</option>
+      </select>
+    </div>
     <div class="layout">
       <header class="sidebar">
         <div class="sidebar-inner">
           <p class="kicker">Hi, my name is</p>
           <h1 class="site-title"><a href="#about">Sato Hibiki</a></h1>
           <p class="role">Software Engineer</p>
-          <p class="tagline">3ブランド・25以上の国と地域のECを支える、CMS・共通UIコンポーネント・UI/UX改善を担当しています。</p>
-          <nav class="side-nav" aria-label="ページ内ナビゲーション">
+          <p class="tagline" data-i18n="tagline">3ブランド・25以上の国と地域のECを支える、CMS・共通UIコンポーネント・UI/UX改善を担当しています。</p>
+          <nav class="side-nav" aria-label="ページ内ナビゲーション" data-i18n-aria="navLabel">
             <a href="#about" data-nav="about"><span class="nav-line"></span><span class="nav-num">01</span>About</a>
             <a href="#experience" data-nav="experience"><span class="nav-line"></span><span class="nav-num">02</span>Experience</a>
             <a href="#projects" data-nav="projects"><span class="nav-line"></span><span class="nav-num">03</span>Projects</a>
@@ -39,13 +46,13 @@
           <h2 class="section-heading" id="about-heading"><span class="heading-num">01.</span>About</h2>
           <div class="about-grid">
             <div class="about-body">
-              <p>株式会社ファーストリテイリングで、グローバルECプラットフォームの開発・運用に携わるソフトウェアエンジニアです。3ブランド・25以上の国と地域で展開するECのCMSと共通UIコンポーネントを担当し、一貫性と拡張性を保ちながら、顧客の購買体験をより良くすることに取り組んでいます。</p>
-              <p>UI/UX改善やWebアクセシビリティの推進、Microsoft Power Platformによる業務自動化など、フロントエンドを軸に幅広い領域で改善をリードしています。個人開発では、絵日記サービス「diary-log」や英単語学習アプリ「E-Mas」を作っています。</p>
+              <p data-i18n="about1">株式会社ファーストリテイリングで、グローバルECプラットフォームの開発・運用に携わるソフトウェアエンジニアです。3ブランド・25以上の国と地域で展開するECのCMSと共通UIコンポーネントを担当し、一貫性と拡張性を保ちながら、顧客の購買体験をより良くすることに取り組んでいます。</p>
+              <p data-i18n="about2">UI/UX改善やWebアクセシビリティの推進、Microsoft Power Platformによる業務自動化など、フロントエンドを軸に幅広い領域で改善をリードしています。個人開発では、絵日記サービス「diary-log」や英単語学習アプリ「E-Mas」を作っています。</p>
               <dl class="fact-list">
-                <div><dt>出身</dt><dd>埼玉県</dd></div>
-                <div><dt>学歴</dt><dd>慶應義塾大学 理工学部 情報工学科卒</dd></div>
-                <div><dt>研究テーマ</dt><dd>アプリのユーザーレビュー分析</dd></div>
-                <div><dt>趣味</dt><dd>サッカー、旅行、サウナ</dd></div>
+                <div><dt data-i18n="factFromLabel">出身</dt><dd data-i18n="factFrom">埼玉県</dd></div>
+                <div><dt data-i18n="factEduLabel">学歴</dt><dd data-i18n="factEdu">慶應義塾大学 理工学部 情報工学科卒</dd></div>
+                <div><dt data-i18n="factResearchLabel">研究テーマ</dt><dd data-i18n="factResearch">アプリのユーザーレビュー分析</dd></div>
+                <div><dt data-i18n="factHobbyLabel">趣味</dt><dd data-i18n="factHobby">サッカー、旅行、サウナ</dd></div>
               </dl>
             </div>
             <div class="about-photo"><img src="img/HibikiDot.jpg" alt="Sato Hibiki portrait"></div>
@@ -57,38 +64,38 @@
           <article class="entry">
             <p class="entry-date">2024 — Present</p>
             <div class="entry-body">
-              <h3 class="entry-title">Software Engineer · <a href="https://www.fastretailing.com/jp/" target="_blank" rel="noopener noreferrer">株式会社ファーストリテイリング</a></h3>
+              <h3 class="entry-title" data-i18n="expTitle">Software Engineer · <a href="https://www.fastretailing.com/jp/" target="_blank" rel="noopener noreferrer">株式会社ファーストリテイリング</a></h3>
               <ul class="entry-points">
-                <li><strong>グローバルECのCMS運用・要件定義</strong>：3ブランド・25以上の国と地域で展開するECプラットフォームのCMSを管理。要件・仕様の定義からシステムとコンテンツ運用の継続的改善まで担当し、安定運用と一貫性、拡張性を支える</li>
-                <li><strong>共通UIコンポーネント／デザインシステム</strong>：3ブランド・25以上の国と地域で共通利用するUIコンポーネントの仕様策定と開発をリード。再利用性と保守性の高い、拡張可能な標準を整備</li>
-                <li><strong>UI/UX改善による購買体験の向上</strong>：フロントエンド改善を通じてECサイトの使いやすさと機能性を高め、顧客の購買体験を向上</li>
-                <li><strong>アクセシビリティ改善をリード</strong>：誰もが使いやすいECを目指し、問題を自動検知するスクリプトと結果表示ダッシュボードを構築して改善の効率を向上</li>
-                <li><strong>業務自動化（Microsoft Power Platform）</strong>：Power Apps / Power Automateを用いた業務プロセス自動化を設計・開発。プロジェクトリーダーとしてチーム開発を推進</li>
+                <li data-i18n="exp1"><strong>グローバルECのCMS運用・要件定義</strong>：3ブランド・25以上の国と地域で展開するECプラットフォームのCMSを管理。要件・仕様の定義からシステムとコンテンツ運用の継続的改善まで担当し、安定運用と一貫性、拡張性を支える</li>
+                <li data-i18n="exp2"><strong>共通UIコンポーネント／デザインシステム</strong>：3ブランド・25以上の国と地域で共通利用するUIコンポーネントの仕様策定と開発をリード。再利用性と保守性の高い、拡張可能な標準を整備</li>
+                <li data-i18n="exp3"><strong>UI/UX改善による購買体験の向上</strong>：フロントエンド改善を通じてECサイトの使いやすさと機能性を高め、顧客の購買体験を向上</li>
+                <li data-i18n="exp4"><strong>アクセシビリティ改善をリード</strong>：誰もが使いやすいECを目指し、問題を自動検知するスクリプトと結果表示ダッシュボードを構築して改善の効率を向上</li>
+                <li data-i18n="exp5"><strong>業務自動化（Microsoft Power Platform）</strong>：Power Apps / Power Automateを用いた業務プロセス自動化を設計・開発。プロジェクトリーダーとしてチーム開発を推進</li>
               </ul>
-              <ul class="tags" aria-label="担当領域"><li>CMS</li><li>Design System</li><li>UI/UX</li><li>Accessibility</li><li>Power Platform</li></ul>
+              <ul class="tags" aria-label="担当領域" data-i18n-aria="expTagsLabel"><li>CMS</li><li>Design System</li><li>UI/UX</li><li>Accessibility</li><li>Power Platform</li></ul>
             </div>
           </article>
 
           <div class="work-grid">
             <article class="work-card">
               <div class="work-thumb"><img src="img/work-cms.svg" alt=""></div>
-              <div class="work-info"><h3>Global CMS</h3><p>3ブランド・25以上の国と地域のECを支えるCMSの運用管理と要件・仕様定義</p><ul class="tags"><li>CMS</li><li>Global EC</li></ul></div>
+              <div class="work-info"><h3>Global CMS</h3><p data-i18n="card1">3ブランド・25以上の国と地域のECを支えるCMSの運用管理と要件・仕様定義</p><ul class="tags"><li>CMS</li><li>Global EC</li></ul></div>
             </article>
             <article class="work-card">
               <div class="work-thumb"><img src="img/work-design-system.svg" alt=""></div>
-              <div class="work-info"><h3>Design System</h3><p>グローバルECで共通利用するUIコンポーネントの仕様策定と開発をリード</p><ul class="tags"><li>UI Components</li><li>Design System</li></ul></div>
+              <div class="work-info"><h3>Design System</h3><p data-i18n="card2">グローバルECで共通利用するUIコンポーネントの仕様策定と開発をリード</p><ul class="tags"><li>UI Components</li><li>Design System</li></ul></div>
             </article>
             <article class="work-card">
               <div class="work-thumb"><img src="img/work-uiux.svg" alt=""></div>
-              <div class="work-info"><h3>UI/UX Improvement</h3><p>フロントエンド改善による購買体験・使いやすさ・機能性の向上</p><ul class="tags"><li>UI/UX</li><li>Front-End</li></ul></div>
+              <div class="work-info"><h3>UI/UX Improvement</h3><p data-i18n="card3">フロントエンド改善による購買体験・使いやすさ・機能性の向上</p><ul class="tags"><li>UI/UX</li><li>Front-End</li></ul></div>
             </article>
             <article class="work-card">
               <div class="work-thumb"><img src="img/work-accessibility.svg" alt=""></div>
-              <div class="work-info"><h3>Web Accessibility</h3><p>ECサイトのアクセシビリティ改善をリードし、自動検知ダッシュボードを構築</p><ul class="tags"><li>Accessibility</li><li>Automation</li></ul></div>
+              <div class="work-info"><h3>Web Accessibility</h3><p data-i18n="card4">ECサイトのアクセシビリティ改善をリードし、自動検知ダッシュボードを構築</p><ul class="tags"><li>Accessibility</li><li>Automation</li></ul></div>
             </article>
             <article class="work-card">
               <div class="work-thumb"><img src="img/work-automation.svg" alt=""></div>
-              <div class="work-info"><h3>Power Platform Automation</h3><p>Microsoft Power Platformによる業務自動化をプロジェクトリーダーとして推進</p><ul class="tags"><li>Power Apps</li><li>Power Automate</li></ul></div>
+              <div class="work-info"><h3>Power Platform Automation</h3><p data-i18n="card5">Microsoft Power Platformによる業務自動化をプロジェクトリーダーとして推進</p><ul class="tags"><li>Power Apps</li><li>Power Automate</li></ul></div>
             </article>
           </div>
         </section>
@@ -99,8 +106,8 @@
             <a class="project-thumb" href="https://github.com/satohibiki/diary-log" target="_blank" rel="noopener noreferrer" aria-label="diary-log の GitHub リポジトリ"><img src="img/diary-log-icon.svg" alt="diary-log icon"></a>
             <div class="project-body">
               <p class="project-overline">Personal Project</p>
-              <h3 class="project-title"><a href="https://github.com/satohibiki/diary-log" target="_blank" rel="noopener noreferrer">絵日記サービス diary-log <span class="arrow" aria-hidden="true">↗</span></a></h3>
-              <p class="project-desc">紙の絵日記帳のようなページに絵日記を書き、承認したフォロワーだけに公開できるWebサービス。パスキーやワンタイムパスワードによるログイン、データの暗号化など、プライバシーを重視して開発しています。</p>
+              <h3 class="project-title"><a data-i18n="proj1Title" href="https://github.com/satohibiki/diary-log" target="_blank" rel="noopener noreferrer">絵日記サービス diary-log <span class="arrow" aria-hidden="true">↗</span></a></h3>
+              <p class="project-desc" data-i18n="proj1Desc">紙の絵日記帳のようなページに絵日記を書き、承認したフォロワーだけに公開できるWebサービス。パスキーやワンタイムパスワードによるログイン、データの暗号化など、プライバシーを重視して開発しています。</p>
               <ul class="tags"><li>TypeScript</li><li>React</li><li>Hono</li><li>PostgreSQL</li></ul>
             </div>
           </article>
@@ -108,8 +115,8 @@
             <a class="project-thumb" href="https://apps.apple.com/app/id6446339067" target="_blank" rel="noopener noreferrer" aria-label="E-Mas の App Store ページ"><img src="img/En_icon.png" alt="E-Mas icon"></a>
             <div class="project-body">
               <p class="project-overline">iOS App</p>
-              <h3 class="project-title"><a href="https://apps.apple.com/app/id6446339067" target="_blank" rel="noopener noreferrer">英単語アプリ E-Mas <span class="arrow" aria-hidden="true">↗</span></a></h3>
-              <p class="project-desc">無料で使えるテスト形式の英単語学習iOSアプリ。基本的な単語から難関大学入試の頻出単語まで対応しています。</p>
+              <h3 class="project-title"><a data-i18n="proj2Title" href="https://apps.apple.com/app/id6446339067" target="_blank" rel="noopener noreferrer">英単語アプリ E-Mas <span class="arrow" aria-hidden="true">↗</span></a></h3>
+              <p class="project-desc" data-i18n="proj2Desc">無料で使えるテスト形式の英単語学習iOSアプリ。基本的な単語から難関大学入試の頻出単語まで対応しています。</p>
               <ul class="tags"><li>Swift</li><li>iOS</li></ul>
             </div>
           </article>
@@ -120,24 +127,24 @@
           <article class="entry">
             <p class="entry-date"><img class="entry-logo" src="img/fast-retailing-logo.svg" alt=""></p>
             <div class="entry-body">
-              <h3 class="entry-title"><a href="https://www.fastretailing.com/jp/" target="_blank" rel="noopener noreferrer">株式会社ファーストリテイリング</a></h3>
-              <p class="entry-desc">実務型インターンシップ。Androidチームでアプリ開発に携わり、XMLで書かれたUIをJetpack Composeに置き換え、性能結果を比較・検証。</p>
+              <h3 class="entry-title"><a data-i18n="intern1Title" href="https://www.fastretailing.com/jp/" target="_blank" rel="noopener noreferrer">株式会社ファーストリテイリング</a></h3>
+              <p class="entry-desc" data-i18n="intern1Desc">実務型インターンシップ。Androidチームでアプリ開発に携わり、XMLで書かれたUIをJetpack Composeに置き換え、性能結果を比較・検証。</p>
               <ul class="tags"><li>Android</li><li>Jetpack Compose</li></ul>
             </div>
           </article>
           <article class="entry">
             <p class="entry-date"><img class="entry-logo" src="img/mufg-it-logo.svg" alt=""></p>
             <div class="entry-body">
-              <h3 class="entry-title"><a href="https://www.it.mufg.jp" target="_blank" rel="noopener noreferrer">株式会社三菱UFJインフォメーションテクノロジー</a></h3>
-              <p class="entry-desc">ハッカソン型インターンシップ。運動量を可視化できるWebアプリを作成し、チームでは主にバックエンド開発を担当。</p>
+              <h3 class="entry-title"><a data-i18n="intern2Title" href="https://www.it.mufg.jp" target="_blank" rel="noopener noreferrer">株式会社三菱UFJインフォメーションテクノロジー</a></h3>
+              <p class="entry-desc" data-i18n="intern2Desc">ハッカソン型インターンシップ。運動量を可視化できるWebアプリを作成し、チームでは主にバックエンド開発を担当。</p>
               <ul class="tags"><li>Web App</li><li>Back-End</li></ul>
             </div>
           </article>
           <article class="entry">
             <p class="entry-date"><img class="entry-logo" src="img/taiziii-logo.svg" alt=""></p>
             <div class="entry-body">
-              <h3 class="entry-title"><a href="https://taiziii.com" target="_blank" rel="noopener noreferrer">株式会社taiziii</a></h3>
-              <p class="entry-desc">実務型長期インターンシップ。主にWebアプリのフロントエンド・バックエンド開発を担当。</p>
+              <h3 class="entry-title"><a data-i18n="intern3Title" href="https://taiziii.com" target="_blank" rel="noopener noreferrer">株式会社taiziii</a></h3>
+              <p class="entry-desc" data-i18n="intern3Desc">実務型長期インターンシップ。主にWebアプリのフロントエンド・バックエンド開発を担当。</p>
               <ul class="tags"><li>Front-End</li><li>Back-End</li></ul>
             </div>
           </article>
@@ -145,13 +152,13 @@
 
         <section class="section contact reveal" id="contact" aria-labelledby="contact-heading">
           <h2 class="section-heading" id="contact-heading"><span class="heading-num">05.</span>Contact</h2>
-          <p class="contact-lead">お気軽にご連絡ください。</p>
+          <p class="contact-lead" data-i18n="contactLead">お気軽にご連絡ください。</p>
           <a class="contact-button" href="mailto:sato.hibiki@icloud.com">sato.hibiki@icloud.com</a>
           <p class="contact-phone">Tel: <a href="tel:+817010533313">070-1053-3313</a></p>
         </section>
 
         <footer class="footer">
-          <p>Designed &amp; built by Sato Hibiki</p>
+          <p data-i18n="footerBuilt">Designed &amp; built by Sato Hibiki</p>
           <p>&copy; 2026 Sato Hibiki</p>
         </footer>
       </main>
