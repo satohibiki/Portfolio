@@ -77,10 +77,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
-/* Language toggle: Japanese (default) / English.
+/* Language dropdown: Japanese (default) / English.
    Japanese copy is captured from the page itself; English lives here.
    Choice is saved and can also be set with ?lang=en / ?lang=ja. */
 (function () {
+  function initLanguage() {
   var EN = {
     tagline:
       'I build and run the CMS, shared UI components, and UI/UX improvements behind e-commerce platforms for 3 brands across 25+ countries and regions.',
@@ -167,7 +168,7 @@ document.addEventListener('DOMContentLoaded', function () {
       node.getAttribute('aria-label');
   });
 
-  var buttons = document.querySelectorAll('.lang-toggle button');
+  var select = document.getElementById('lang-select');
 
   function setLanguage(lang) {
     var dict = lang === 'en' ? EN : ja;
@@ -184,11 +185,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.title = META[lang].title;
     var meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', META[lang].description);
-    buttons.forEach(function (button) {
-      var active = button.getAttribute('data-lang') === lang;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
+    if (select) select.value = lang;
     try {
       localStorage.setItem('portfolio-lang', lang);
     } catch (e) {
@@ -196,11 +193,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  buttons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      setLanguage(button.getAttribute('data-lang'));
+  if (select) {
+    select.addEventListener('change', function () {
+      setLanguage(select.value);
     });
-  });
+  }
 
   var initial = null;
   try {
@@ -216,4 +213,10 @@ document.addEventListener('DOMContentLoaded', function () {
         : 'ja';
   }
   setLanguage(initial);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLanguage);
+  } else {
+    initLanguage();
+  }
 })();
